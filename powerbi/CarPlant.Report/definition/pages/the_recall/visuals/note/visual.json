@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "note",
+  "position": {
+    "x": 894,
+    "y": 490,
+    "z": 19000,
+    "height": 222,
+    "width": 362,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "One list, not a blanket recall",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1B1B1E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Calling in every car since August would mean over 30,000 cars. Only 3,245 need it.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B1B1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The dealers get the full list in Excel, with a status to fill in for each car.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B1B1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "These cars passed the water test. But the test misses some leaks, so a pass isn't proof.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1B1B1E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

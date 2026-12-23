@@ -1,0 +1,82 @@
+{
+  "name": "CarTheme",
+  "dataColors": [
+    "#1F4FD8",
+    "#E4442B",
+    "#1B1B1E",
+    "#49B6E8",
+    "#DAD6C8",
+    "#FFB3C1",
+    "#BBA9EC",
+    "#8FD9CB"
+  ],
+  "background": "#FFD53D",
+  "foreground": "#1B1B1E",
+  "foregroundNeutralSecondary": "#5B574A",
+  "tableAccent": "#E4442B",
+  "textClasses": {
+    "title": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 11,
+      "color": "#1B1B1E"
+    },
+    "label": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 10,
+      "color": "#1B1B1E"
+    },
+    "callout": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 22,
+      "color": "#1B1B1E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFD53D"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFD53D"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  },
+  "foregroundNeutralTertiary": "#5B574A",
+  "backgroundLight": "#FFFFFF",
+  "backgroundNeutral": "#E6E1D0"
+}

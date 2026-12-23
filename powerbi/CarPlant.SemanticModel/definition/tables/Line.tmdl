@@ -1,0 +1,90 @@
+table Line
+	lineageTag: d37c9540-48d4-5f70-acea-44d947e8fb40
+
+	/// Hours when the station had broken down
+	measure 'Hours stopped' = SUM(Line[Stopped hours])
+		formatString: #,0
+		lineageTag: ea7d87c3-75d6-5519-990b-d59a34421946
+
+	/// Extra cars from January to November if this station never broke down, from running the made-up plant again
+	measure 'More cars' = SUM(Line[Extra cars])
+		formatString: #,0
+		lineageTag: 59337ef2-93b1-5dc9-885a-0da378300780
+
+	measure 'Graphic: line' =
+			VAR _s = SELECTEDVALUE(Stations[Station], "Paint")
+			VAR _r0 = CALCULATE(MAX(Line[Running]), ALL(Line), Line[Station] = "Body") VAR _b0 = CALCULATE(MAX(Line[Busy share]), ALL(Line), Line[Station] = "Body") VAR _w0 = INT(_r0 * 236) VAR _v0 = INT((_b0 - _r0) * 236) VAR _p0 = _s = "Body"
+			VAR _r1 = CALCULATE(MAX(Line[Running]), ALL(Line), Line[Station] = "Paint") VAR _b1 = CALCULATE(MAX(Line[Busy share]), ALL(Line), Line[Station] = "Paint") VAR _w1 = INT(_r1 * 236) VAR _v1 = INT((_b1 - _r1) * 236) VAR _p1 = _s = "Paint"
+			VAR _r2 = CALCULATE(MAX(Line[Running]), ALL(Line), Line[Station] = "Assembly") VAR _b2 = CALCULATE(MAX(Line[Busy share]), ALL(Line), Line[Station] = "Assembly") VAR _w2 = INT(_r2 * 236) VAR _v2 = INT((_b2 - _r2) * 236) VAR _p2 = _s = "Assembly"
+			VAR _q = ROUND(CALCULATE(MAX(Line[Cars waiting]), ALL(Line), Line[Station] = "Paint"), 0)
+			VAR _z = ROUND(CALCULATE(MAX(Line[Cars waiting]), ALL(Line), Line[Station] = "Assembly"), 0)
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='880' height='470' viewBox='0 0 880 470'>" & "<defs><g id='c'><path d='M2,24 q-1,-9 8,-11 l9,-2 q8,-10 17,-10 h12 q8,0 15,9 l9,3 q8,1 8,9 v3 q0,2 -3,2 h-72 q-3,0 -3,-3z'/><path d='M23,11 q6,-6 13,-6 h2 v7 h-15z M42,5 h6 q6,0 10,7 h-16z' fill='#FFFFFF'/><circle cx='18' cy='27' r='7' fill='#1B1B1E'/><circle cx='61' cy='27' r='7' fill='#1B1B1E'/><circle cx='18' cy='27' r='2.5' fill='#FFFFFF'/><circle cx='61' cy='27' r='2.5' fill='#FFFFFF'/></g></defs>" & "<text x='24' y='50' font-family='Bahnschrift,Segoe UI' font-size='36' font-weight='700' fill='#1B1B1E' text-anchor='start'>Which station holds the line back?</text>" & "<text x='24' y='80' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='400' fill='#5B574A' text-anchor='start'>The body shop breaks down most. But the cars pile up in front of the paint shop.</text>" & "<path d='M24,140 l40,-34 v34 l40,-34 v34 l40,-34 v34 h132 v118 h-252z' fill='" & IF(_p0, "#1F4FD8", "#1B1B1E") & "'/><rect x='108' y='196' width='84' height='62' rx='4' fill='#FFD53D'/>" & "<text x='38' y='178' font-family='Bahnschrift,Segoe UI' font-size='24' font-weight='700' fill='#FFFFFF' text-anchor='start'>Body shop</text>" & "<text x='38' y='352' font-family='Bahnschrift,Segoe UI' font-size='14' font-weight='700' fill='#1B1B1E' text-anchor='start'>" & "Runs " & FORMAT(_r0, "0%", "en-US") & ", broken " & FORMAT(_b0 - _r0, "0%", "en-US") & "</text>" & "<text x='38' y='420' font-family='Bahnschrift,Segoe UI' font-size='14' font-weight='400' fill='#1B1B1E' text-anchor='start'>" & "Held up by a neighbour " & FORMAT(1 - _b0, "0%", "en-US") & "</text>" & "<rect x='38' y='366' width='236' height='30' fill='#FFFFFF'/><rect x='38' y='366' width='" & _w0 & "' height='30' fill='#1F4FD8'/><rect y='366' height='30' fill='#E4442B' x='" & 38 + _w0 & "' width='" & _v0 & "'/>" & "<use href='#c' x='114' y='216' fill='#DAD6C8'/>" & "<path d='M314,140 l40,-34 v34 l40,-34 v34 l40,-34 v34 h132 v118 h-252z' fill='" & IF(_p1, "#1F4FD8", "#1B1B1E") & "'/><rect x='398' y='196' width='84' height='62' rx='4' fill='#FFD53D'/>" & "<text x='328' y='178' font-family='Bahnschrift,Segoe UI' font-size='24' font-weight='700' fill='#FFFFFF' text-anchor='start'>Paint shop</text>" & "<text x='328' y='352' font-family='Bahnschrift,Segoe UI' font-size='14' font-weight='700' fill='#1B1B1E' text-anchor='start'>" & "Runs " & FORMAT(_r1, "0%", "en-US") & ", broken " & FORMAT(_b1 - _r1, "0%", "en-US") & "</text>" & "<text x='328' y='420' font-family='Bahnschrift,Segoe UI' font-size='14' font-weight='400' fill='#1B1B1E' text-anchor='start'>" & "Held up by a neighbour " & FORMAT(1 - _b1, "0%", "en-US") & "</text>" & "<rect x='328' y='366' width='236' height='30' fill='#FFFFFF'/><rect x='328' y='366' width='" & _w1 & "' height='30' fill='#1F4FD8'/><rect y='366' height='30' fill='#E4442B' x='" & 328 + _w1 & "' width='" & _v1 & "'/>" & "<use href='#c' x='404' y='216' fill='#E4442B'/>" & "<path d='M604,140 l40,-34 v34 l40,-34 v34 l40,-34 v34 h132 v118 h-252z' fill='" & IF(_p2, "#1F4FD8", "#1B1B1E") & "'/><rect x='688' y='196' width='84' height='62' rx='4' fill='#FFD53D'/>" & "<text x='618' y='178' font-family='Bahnschrift,Segoe UI' font-size='24' font-weight='700' fill='#FFFFFF' text-anchor='start'>Assembly</text>" & "<text x='618' y='352' font-family='Bahnschrift,Segoe UI' font-size='14' font-weight='700' fill='#1B1B1E' text-anchor='start'>" & "Runs " & FORMAT(_r2, "0%", "en-US") & ", broken " & FORMAT(_b2 - _r2, "0%", "en-US") & "</text>" & "<text x='618' y='420' font-family='Bahnschrift,Segoe UI' font-size='14' font-weight='400' fill='#1B1B1E' text-anchor='start'>" & "Held up by a neighbour " & FORMAT(1 - _b2, "0%", "en-US") & "</text>" & "<rect x='618' y='366' width='236' height='30' fill='#FFFFFF'/><rect x='618' y='366' width='" & _w2 & "' height='30' fill='#1F4FD8'/><rect y='366' height='30' fill='#E4442B' x='" & 618 + _w2 & "' width='" & _v2 & "'/>" & "<use href='#c' x='694' y='216' fill='#1F4FD8'/>" & "<rect x='0' y='258' width='880' height='14' fill='#1B1B1E'/><path d='M8,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M32,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M56,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M80,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M104,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M128,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M152,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M176,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M200,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M224,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M248,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M272,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M296,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M320,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M344,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M368,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M392,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M416,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M440,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M464,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M488,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M512,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M536,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M560,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M584,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M608,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M632,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M656,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M680,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M704,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M728,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M752,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M776,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M800,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M824,258 h10 l-8,14 h-10z' fill='#FFD53D'/><path d='M848,258 h10 l-8,14 h-10z' fill='#FFD53D'/>" & "<rect x='224' y='276' width='150' height='34' rx='17' fill='#E4442B'/><rect x='514' y='276' width='150' height='34' rx='17' fill='#FFFFFF'/>" & "<text x='299' y='299' font-family='Bahnschrift,Segoe UI' font-size='16' font-weight='700' fill='#FFFFFF' text-anchor='middle'>" & _q & " cars waiting" & "</text>" & "<text x='589' y='299' font-family='Bahnschrift,Segoe UI' font-size='16' font-weight='700' fill='#1B1B1E' text-anchor='middle'>" & _z & " cars waiting" & "</text>" & "<rect x='24' y='442' width='14' height='14' fill='#1F4FD8'/><rect x='110' y='442' width='14' height='14' fill='#E4442B'/><rect x='240' y='442' width='14' height='14' fill='#FFFFFF'/>" & "<text x='44' y='454' font-family='Bahnschrift,Segoe UI' font-size='12' font-weight='400' fill='#1B1B1E' text-anchor='start'>Running</text>" & "<text x='130' y='454' font-family='Bahnschrift,Segoe UI' font-size='12' font-weight='400' fill='#1B1B1E' text-anchor='start'>Broken down</text>" & "<text x='260' y='454' font-family='Bahnschrift,Segoe UI' font-size='12' font-weight='400' fill='#1B1B1E' text-anchor='start'>Held up: no cars coming, or no room for the next one</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: f94cf976-e22c-51f2-99cf-eeb9b6ab4c2a
+		dataCategory: ImageUrl
+
+	measure 'Graphic: what if' =
+			VAR _s = SELECTEDVALUE(Stations[Station], "Paint") VAR _x = CALCULATE(MAX(Line[Extra cars]), ALL(Line), Line[Station] = _s) VAR _g = CALCULATE(MAX(Line[Gain]), ALL(Line), Line[Station] = _s) VAR _n = MAX(1, ROUND(_x / 500, 0))
+			VAR _c = CONCATENATEX(GENERATESERIES(0, _n - 1), "<use href='#c' x='" & (18 + MOD([Value], 4) * 84) & "' y='" & (214 + INT([Value] / 4) * 45) & "' fill='" & IF(MOD([Value], 3) = 1, "#E4442B", "#1F4FD8") & "'/>")
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='362' height='500' viewBox='0 0 362 500'>" & "<defs><g id='c'><path d='M2,24 q-1,-9 8,-11 l9,-2 q8,-10 17,-10 h12 q8,0 15,9 l9,3 q8,1 8,9 v3 q0,2 -3,2 h-72 q-3,0 -3,-3z'/><path d='M23,11 q6,-6 13,-6 h2 v7 h-15z M42,5 h6 q6,0 10,7 h-16z' fill='#FFFFFF'/><circle cx='18' cy='27' r='7' fill='#1B1B1E'/><circle cx='61' cy='27' r='7' fill='#1B1B1E'/><circle cx='18' cy='27' r='2.5' fill='#FFFFFF'/><circle cx='61' cy='27' r='2.5' fill='#FFFFFF'/></g></defs><rect x='0' y='0' width='362' height='500' rx='10' fill='#FFFFFF'/>" & "<text x='20' y='40' font-family='Bahnschrift,Segoe UI' font-size='16' font-weight='700' fill='#1B1B1E' text-anchor='start'>" & "If the " & LOWER(_s) & IF(_s = "Assembly", " line", " shop") & " never broke down" & "</text>" & "<text x='20' y='116' font-family='Bahnschrift,Segoe UI' font-size='72' font-weight='700' fill='#1F4FD8' text-anchor='start'>" & "+" & FORMAT(_x, "#,0", "en-US") & "</text>" & "<text x='20' y='148' font-family='Bahnschrift,Segoe UI' font-size='14' font-weight='400' fill='#1B1B1E' text-anchor='start'>" & "more cars from January to November, " & FORMAT(_g, "0.0%", "en-US") & "</text>" & "<text x='20' y='194' font-family='Bahnschrift,Segoe UI' font-size='12' font-weight='400' fill='#5B574A' text-anchor='start'>Each car here is 500 cars</text>" & _c & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 7528b74e-182f-562e-9220-1f00f50072f2
+		dataCategory: ImageUrl
+
+	column Station
+		dataType: string
+		lineageTag: 98b62876-250e-59dd-8f0e-63ea2e2c884a
+		summarizeBy: none
+		sourceColumn: station
+
+	column 'Busy share'
+		dataType: double
+		isHidden
+		lineageTag: 0c5eb626-fdb1-5ccc-a8af-eb0fb556d98b
+		summarizeBy: none
+		sourceColumn: busy
+
+	column Running
+		dataType: double
+		isHidden
+		lineageTag: 851dde0f-1b90-5e33-a600-6f0d3d31eff4
+		summarizeBy: none
+		sourceColumn: running
+
+	column 'Stopped hours'
+		dataType: double
+		isHidden
+		lineageTag: b6da89dc-873c-54a2-ab5a-03c80c4b0211
+		summarizeBy: none
+		sourceColumn: stopped_hours
+
+	column Gain
+		dataType: double
+		isHidden
+		lineageTag: 3d3155e3-96b5-5789-ac5b-0497d6c1261f
+		summarizeBy: none
+		sourceColumn: gain
+
+	column 'Extra cars'
+		dataType: double
+		isHidden
+		lineageTag: b637134b-bc62-531b-9090-d035dbfe8821
+		summarizeBy: none
+		sourceColumn: more_cars
+
+	column 'Cars waiting'
+		dataType: double
+		isHidden
+		lineageTag: dd048522-8070-5342-9bc9-eeb77c246611
+		summarizeBy: none
+		sourceColumn: cars_waiting
+
+	partition Line = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\line.parquet"))
+				in
+				    Source

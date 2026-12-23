@@ -1,0 +1,54 @@
+table Suspects
+	lineageTag: 7b3d7894-c378-5c35-821d-cc1ef43ef62a
+
+	measure 'Leaks found' = IF(SELECTEDVALUE(Seals[Four bad batches], "Left in") = "Left in", MAX(Suspects[Fail]), MAX(Suspects[Fail without]))
+		formatString: 0.0%
+		lineageTag: 7e2534b0-6f56-5516-92b1-94d4eb23d937
+
+	measure 'Graphic: doors' =
+			VAR _in = SELECTEDVALUE(Seals[Four bad batches], "Left in") = "Left in"
+			VAR _d0 = IF(_in, CALCULATE(MAX(Suspects[Fail]), ALL(Suspects), Suspects[Who] = "Morning"), CALCULATE(MAX(Suspects[Fail without]), ALL(Suspects), Suspects[Who] = "Morning")) VAR _h0 = INT(_d0 * 1900)
+			VAR _d1 = IF(_in, CALCULATE(MAX(Suspects[Fail]), ALL(Suspects), Suspects[Who] = "Evening"), CALCULATE(MAX(Suspects[Fail without]), ALL(Suspects), Suspects[Who] = "Evening")) VAR _h1 = INT(_d1 * 1900)
+			VAR _d2 = IF(_in, CALCULATE(MAX(Suspects[Fail]), ALL(Suspects), Suspects[Who] = "Kestrel Seals"), CALCULATE(MAX(Suspects[Fail without]), ALL(Suspects), Suspects[Who] = "Kestrel Seals")) VAR _h2 = INT(_d2 * 1900)
+			VAR _d3 = IF(_in, CALCULATE(MAX(Suspects[Fail]), ALL(Suspects), Suspects[Who] = "Baobab Rubber"), CALCULATE(MAX(Suspects[Fail without]), ALL(Suspects), Suspects[Who] = "Baobab Rubber")) VAR _h3 = INT(_d3 * 1900)
+			VAR _d4 = IF(_in, CALCULATE(MAX(Suspects[Fail]), ALL(Suspects), Suspects[Who] = "All other batches"), CALCULATE(MAX(Suspects[Fail without]), ALL(Suspects), Suspects[Who] = "All other batches")) VAR _h4 = INT(_d4 * 1900)
+			VAR _d5 = IF(_in, CALCULATE(MAX(Suspects[Fail]), ALL(Suspects), Suspects[Who] = "Four batches"), CALCULATE(MAX(Suspects[Fail without]), ALL(Suspects), Suspects[Who] = "Four batches")) VAR _h5 = INT(_d5 * 1900)
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='880' height='440' viewBox='0 0 880 440'>" & "<text x='24' y='50' font-family='Bahnschrift,Segoe UI' font-size='36' font-weight='700' fill='#1B1B1E' text-anchor='start'>Who is making the doors leak?</text>" & "<text x='24' y='80' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='400' fill='#5B574A' text-anchor='start'>Since August more cars fail the water test. The water shows how many of each group's cars leak.</text>" & "<text x='158' y='122' font-family='Bahnschrift,Segoe UI' font-size='18' font-weight='700' fill='#1B1B1E' text-anchor='middle'>The shift?</text>" & "<text x='448' y='122' font-family='Bahnschrift,Segoe UI' font-size='18' font-weight='700' fill='#1B1B1E' text-anchor='middle'>The supplier?</text>" & "<text x='738' y='122' font-family='Bahnschrift,Segoe UI' font-size='18' font-weight='700' fill='#1B1B1E' text-anchor='middle'>Or a bad batch of seals?</text>" & "<g transform='translate(28,140)'><clipPath id='k0'><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z'/></clipPath><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='#FFFFFF'/><g clip-path='url(#k0)'><rect width='122' x='0' fill='#49B6E8' y='" & 206 - _h0 & "' height='" & _h0 & "'/></g><path d='M16,86 L44,18 Q46,14 52,14 H108 V86Z' fill='none' stroke='#1B1B1E' stroke-width='4'/><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='none' stroke='#1B1B1E' stroke-width='6'/><rect x='84' y='104' width='26' height='8' rx='4' fill='#1B1B1E'/></g>" & "<text x='89' y='306' font-family='Bahnschrift,Segoe UI' font-size='28' font-weight='700' fill='#1B1B1E' text-anchor='middle'>" & IF(ISBLANK(_d0), "out", FORMAT(_d0, "0.0%", "en-US")) & "</text>" & "<text x='89' y='372' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='700' fill='#1B1B1E' text-anchor='middle'>Morning</text>" & "<g transform='translate(166,140)'><clipPath id='k1'><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z'/></clipPath><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='#FFFFFF'/><g clip-path='url(#k1)'><rect width='122' x='0' fill='#49B6E8' y='" & 206 - _h1 & "' height='" & _h1 & "'/></g><path d='M16,86 L44,18 Q46,14 52,14 H108 V86Z' fill='none' stroke='#1B1B1E' stroke-width='4'/><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='none' stroke='#1B1B1E' stroke-width='6'/><rect x='84' y='104' width='26' height='8' rx='4' fill='#1B1B1E'/></g>" & "<text x='227' y='306' font-family='Bahnschrift,Segoe UI' font-size='28' font-weight='700' fill='#1B1B1E' text-anchor='middle'>" & IF(ISBLANK(_d1), "out", FORMAT(_d1, "0.0%", "en-US")) & "</text>" & "<text x='227' y='372' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='700' fill='#1B1B1E' text-anchor='middle'>Evening</text>" & "<g transform='translate(318,140)'><clipPath id='k2'><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z'/></clipPath><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='#FFFFFF'/><g clip-path='url(#k2)'><rect width='122' x='0' fill='#49B6E8' y='" & 206 - _h2 & "' height='" & _h2 & "'/></g><path d='M16,86 L44,18 Q46,14 52,14 H108 V86Z' fill='none' stroke='#1B1B1E' stroke-width='4'/><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='none' stroke='#1B1B1E' stroke-width='6'/><rect x='84' y='104' width='26' height='8' rx='4' fill='#1B1B1E'/></g>" & "<text x='379' y='306' font-family='Bahnschrift,Segoe UI' font-size='28' font-weight='700' fill='#1B1B1E' text-anchor='middle'>" & IF(ISBLANK(_d2), "out", FORMAT(_d2, "0.0%", "en-US")) & "</text>" & "<text x='379' y='372' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='700' fill='#1B1B1E' text-anchor='middle'>Kestrel</text>" & "<g transform='translate(456,140)'><clipPath id='k3'><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z'/></clipPath><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='#FFFFFF'/><g clip-path='url(#k3)'><rect width='122' x='0' fill='#49B6E8' y='" & 206 - _h3 & "' height='" & _h3 & "'/></g><path d='M16,86 L44,18 Q46,14 52,14 H108 V86Z' fill='none' stroke='#1B1B1E' stroke-width='4'/><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='none' stroke='#1B1B1E' stroke-width='6'/><rect x='84' y='104' width='26' height='8' rx='4' fill='#1B1B1E'/></g>" & "<text x='517' y='306' font-family='Bahnschrift,Segoe UI' font-size='28' font-weight='700' fill='#1B1B1E' text-anchor='middle'>" & IF(ISBLANK(_d3), "out", FORMAT(_d3, "0.0%", "en-US")) & "</text>" & "<text x='517' y='372' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='700' fill='#1B1B1E' text-anchor='middle'>Baobab</text>" & "<g transform='translate(608,140)'><clipPath id='k4'><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z'/></clipPath><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='#FFFFFF'/><g clip-path='url(#k4)'><rect width='122' x='0' fill='#49B6E8' y='" & 206 - _h4 & "' height='" & _h4 & "'/></g><path d='M16,86 L44,18 Q46,14 52,14 H108 V86Z' fill='none' stroke='#1B1B1E' stroke-width='4'/><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='none' stroke='#1B1B1E' stroke-width='6'/><rect x='84' y='104' width='26' height='8' rx='4' fill='#1B1B1E'/></g>" & "<text x='669' y='306' font-family='Bahnschrift,Segoe UI' font-size='28' font-weight='700' fill='#1B1B1E' text-anchor='middle'>" & IF(ISBLANK(_d4), "out", FORMAT(_d4, "0.0%", "en-US")) & "</text>" & "<text x='669' y='372' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='700' fill='#1B1B1E' text-anchor='middle'>All others</text>" & "<g transform='translate(746,140)'><clipPath id='k5'><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z'/></clipPath><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='#FFFFFF'/><g clip-path='url(#k5)'><rect width='122' x='0' fill='#49B6E8' y='" & 206 - _h5 & "' height='" & _h5 & "'/></g><path d='M16,86 L44,18 Q46,14 52,14 H108 V86Z' fill='none' stroke='#1B1B1E' stroke-width='4'/><path d='M0,196 V84 L34,8 Q38,0 48,0 H112 Q122,0 122,10 V196 Q122,206 112,206 H10 Q0,206 0,196Z' fill='none' stroke='#1B1B1E' stroke-width='6'/><rect x='84' y='104' width='26' height='8' rx='4' fill='#1B1B1E'/></g>" & "<text x='807' y='306' font-family='Bahnschrift,Segoe UI' font-size='28' font-weight='700' fill='#1B1B1E' text-anchor='middle'>" & IF(ISBLANK(_d5), "out", FORMAT(_d5, "0.0%", "en-US")) & "</text>" & "<text x='807' y='372' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='700' fill='#1B1B1E' text-anchor='middle'>Four batches</text>" & "<text x='24' y='422' font-family='Bahnschrift,Segoe UI' font-size='18' font-weight='700' fill='#A3190B' text-anchor='start'>" & IF(_in, "Evening and Baobab look guilty. Now take the four bad batches out.", "Everyone is back to 0.7%. It was never the shift: they just had most of the bad seals.") & "</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: f4302073-49ec-55d3-8241-e7ad2f262f96
+		dataCategory: ImageUrl
+
+	column Suspect
+		dataType: string
+		lineageTag: 50eccf96-5737-5483-8693-d1b174297929
+		summarizeBy: none
+		sourceColumn: suspect
+
+	column Who
+		dataType: string
+		lineageTag: 725dd023-4a4d-5324-82da-878f55b5620f
+		summarizeBy: none
+		sourceColumn: who
+
+	column Fail
+		dataType: double
+		isHidden
+		lineageTag: 77e2e284-d9c6-5787-a363-542547e421da
+		summarizeBy: none
+		sourceColumn: fail_rate
+
+	column 'Fail without'
+		dataType: double
+		isHidden
+		lineageTag: 307d277b-5c4d-5252-a063-59f346d18665
+		summarizeBy: none
+		sourceColumn: without_bad
+
+	partition Suspects = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\suspects.parquet"))
+				in
+				    Source

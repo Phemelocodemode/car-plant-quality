@@ -1,0 +1,4 @@
+expression DataFolder = "C:\car-plant-quality\data\report" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b8f28d60-2846-5b03-8bd4-84dd62f5b64f
+
+	annotation PBI_ResultType = Text
