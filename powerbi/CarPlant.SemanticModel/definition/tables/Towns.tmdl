@@ -1,0 +1,17 @@
+table Towns
+	lineageTag: 8692dea2-37c4-5edd-8223-97975dfd9eb1
+
+	column Town
+		dataType: string
+		isKey
+		lineageTag: cda5bd11-3383-5cd1-ae7a-5da680cf93af
+		summarizeBy: none
+		sourceColumn: Town
+
+	partition Towns = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Town" = text], {{"Bloemfontein"}, {"Cape Town"}, {"Durban"}, {"Gqeberha"}, {"Johannesburg"}, {"Mbombela"}, {"Polokwane"}, {"Pretoria"}})
+				in
+				    Source

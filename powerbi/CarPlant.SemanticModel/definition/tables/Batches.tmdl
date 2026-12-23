@@ -1,0 +1,38 @@
+table Batches
+	lineageTag: 7999b422-5184-51b0-a5a2-11400444a110
+
+	measure 'Cars that leak' = DIVIDE(SUM(Batches[Failed]), SUM(Batches[Cars]))
+		formatString: 0.0%
+		lineageTag: f8b51d58-0fb4-5bb6-a7c1-d6df2e92e7cb
+
+	column Batch
+		dataType: string
+		lineageTag: 0fffe351-999d-549c-989c-f369f504566f
+		summarizeBy: none
+		sourceColumn: lot_id
+
+	column Supplier
+		dataType: string
+		lineageTag: 83220224-a95a-5680-b812-b0bd5c119a5a
+		summarizeBy: none
+		sourceColumn: supplier
+
+	column Cars
+		dataType: int64
+		lineageTag: dda00dc5-7060-5592-97b8-c6b8f3a93090
+		summarizeBy: none
+		sourceColumn: cars
+
+	column Failed
+		dataType: int64
+		lineageTag: 3a9c3cb2-e8f6-5f44-aba6-852fbbb90fc4
+		summarizeBy: none
+		sourceColumn: failed
+
+	partition Batches = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\lots.parquet"))
+				in
+				    Source

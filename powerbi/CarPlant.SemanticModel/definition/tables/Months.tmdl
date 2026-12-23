@@ -1,0 +1,63 @@
+table Months
+	lineageTag: 30c827da-a374-51e0-9971-d4f0d8fef24e
+
+	/// Share of cars that fail the water test
+	measure 'Morning shift' = IF(SELECTEDVALUE(Seals[Four bad batches], "Left in") = "Left in", CALCULATE(DIVIDE(SUM(Months[Failed]), SUM(Months[Cars])), Months[Shift] = "Morning"), CALCULATE(DIVIDE(SUM(Months[Failed other]), SUM(Months[Cars other])), Months[Shift] = "Morning"))
+		formatString: 0.0%
+		lineageTag: 2db471ab-9688-5e3b-a83d-74577075e088
+
+	/// Share of cars that fail the water test
+	measure 'Evening shift' = IF(SELECTEDVALUE(Seals[Four bad batches], "Left in") = "Left in", CALCULATE(DIVIDE(SUM(Months[Failed]), SUM(Months[Cars])), Months[Shift] = "Evening"), CALCULATE(DIVIDE(SUM(Months[Failed other]), SUM(Months[Cars other])), Months[Shift] = "Evening"))
+		formatString: 0.0%
+		lineageTag: af7c6a7d-d556-5f8d-b25f-36fc3a1382d9
+
+	column 'Month no'
+		dataType: int64
+		lineageTag: 2a3cb923-943a-5ada-b79d-056da37b9e79
+		summarizeBy: none
+		sourceColumn: month
+
+	column Month
+		dataType: string
+		lineageTag: 568f1233-fbe0-59ee-8264-d991ac03587a
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month no'
+
+	column Shift
+		dataType: string
+		lineageTag: b483ebbf-5ece-5082-a48b-7b028003c7fe
+		summarizeBy: none
+		sourceColumn: shift
+
+	column Cars
+		dataType: int64
+		lineageTag: 2ecad4ed-6d28-52ea-b102-286eb6e43026
+		summarizeBy: none
+		sourceColumn: cars
+
+	column Failed
+		dataType: int64
+		lineageTag: 5cc59fda-9b89-547e-820e-41bac5929fbe
+		summarizeBy: none
+		sourceColumn: failed
+
+	column 'Cars other'
+		dataType: int64
+		lineageTag: 78a9e9e8-8e82-5493-8712-0d2dcad195be
+		summarizeBy: none
+		sourceColumn: cars_other
+
+	column 'Failed other'
+		dataType: int64
+		lineageTag: 27b716dc-838f-5025-b359-66d3679dac12
+		summarizeBy: none
+		sourceColumn: failed_other
+
+	partition Months = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\by_month.parquet"))
+				in
+				    Source

@@ -1,0 +1,17 @@
+table Stations
+	lineageTag: 73fa9887-879e-5192-8256-69b389c1b827
+
+	column Station
+		dataType: string
+		isKey
+		lineageTag: 69e77cb9-dfa3-5a35-a584-cbafbd95a167
+		summarizeBy: none
+		sourceColumn: Station
+
+	partition Stations = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Station" = text], {{"Body"}, {"Paint"}, {"Assembly"}})
+				in
+				    Source

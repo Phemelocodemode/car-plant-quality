@@ -1,0 +1,7 @@
+relationship efd781f8-6597-5683-917c-0dc2101d6b04
+	fromColumn: Line.Station
+	toColumn: Stations.Station
+
+relationship e40c272a-87d4-5c8a-8879-bc60c1d742cb
+	fromColumn: Recall.Town
+	toColumn: Towns.Town

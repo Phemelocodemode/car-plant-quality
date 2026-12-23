@@ -1,0 +1,17 @@
+table Seals
+	lineageTag: 38eea0a5-86fe-5b71-9a51-3d6b836c687c
+
+	column 'Four bad batches'
+		dataType: string
+		isKey
+		lineageTag: d9723a5f-d402-5023-a4c8-53f34b03d414
+		summarizeBy: none
+		sourceColumn: Four bad batches
+
+	partition Seals = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Four bad batches" = text], {{"Left in"}, {"Taken out"}})
+				in
+				    Source

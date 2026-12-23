@@ -1,0 +1,52 @@
+table Recall
+	lineageTag: db329347-a9ff-59b6-b73e-d96fadf053b2
+
+	measure 'Cars to call' = SUM(Recall[Cars])
+		formatString: #,0
+		lineageTag: cd106009-b264-5dc8-90c2-07588657fbba
+
+	measure 'Already complained' = SUM(Recall[Back])
+		formatString: #,0
+		lineageTag: b558f83b-4d6a-5626-94f4-5cc15409ec46
+
+	measure 'Graphic: car park' =
+			VAR _n = [Cars to call] VAR _b = [Already complained] VAR _all = CALCULATE(SUM(Recall[Cars]), ALL(Recall), ALL(Towns)) VAR _on = ROUND(_n / 50, 0)
+			VAR _c = CONCATENATEX(GENERATESERIES(0, 64), VAR _r = INT([Value] / 13) VAR _k = MOD([Value], 13) RETURN "<use href='#p' transform='translate(" & (32 + _k * 63) & "," & (196 + _r * 50 + IF(_r > 1, 14, 0) + IF(_r > 3, 14, 0)) & ") scale(0.66)' fill='" & IF([Value] < _on, "#E4442B", "#DAD6C8") & "'/>")
+			VAR _t = SELECTEDVALUE(Towns[Town])
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='880' height='480' viewBox='0 0 880 480'>" & "<defs><g id='p'><path d='M2,24 q-1,-9 8,-11 l9,-2 q8,-10 17,-10 h12 q8,0 15,9 l9,3 q8,1 8,9 v3 q0,2 -3,2 h-72 q-3,0 -3,-3z'/><path d='M23,11 q6,-6 13,-6 h2 v7 h-15z M42,5 h6 q6,0 10,7 h-16z' fill='#FFFFFF'/><circle cx='18' cy='27' r='7' fill='#1B1B1E'/><circle cx='61' cy='27' r='7' fill='#1B1B1E'/><circle cx='18' cy='27' r='2.5' fill='#FFFFFF'/><circle cx='61' cy='27' r='2.5' fill='#FFFFFF'/></g></defs>" & "<text x='24' y='50' font-family='Bahnschrift,Segoe UI' font-size='36' font-weight='700' fill='#1B1B1E' text-anchor='start'>Which cars have to come back?</text>" & "<text x='24' y='80' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='400' fill='#5B574A' text-anchor='start'>Only cars with a seal from the four bad batches that passed the test and left the plant.</text>" & "<text x='24' y='158' font-family='Bahnschrift,Segoe UI' font-size='76' font-weight='700' fill='#C2230F' text-anchor='start'>" & FORMAT(_n, "#,0", "en-US") & "</text>" & "<text x='250' y='128' font-family='Bahnschrift,Segoe UI' font-size='20' font-weight='700' fill='#1B1B1E' text-anchor='start'>" & IF(ISBLANK(_t), "cars to call in", "cars to call in, sold in " & _t) & "</text>" & "<text x='250' y='154' font-family='Bahnschrift,Segoe UI' font-size='15' font-weight='400' fill='#1B1B1E' text-anchor='start'>" & FORMAT(_b, "#,0", "en-US") & " owners have already complained about water" & "</text>" & "<rect x='14' y='178' width='852' height='292' rx='10' fill='#FFFFFF'/><path d='M26,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M89,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M152,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M215,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M278,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M341,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M404,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M467,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M530,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M593,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M656,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M719,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M782,190 v270' stroke='#E6E1D0' stroke-width='2'/><path d='M845,190 v270' stroke='#E6E1D0' stroke-width='2'/>" & _c & "<text x='852' y='172' font-family='Bahnschrift,Segoe UI' font-size='12' font-weight='400' fill='#5B574A' text-anchor='end'>Each car is 50 cars</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 50ba3b5a-7d35-5a45-a6a9-2be35cbde19e
+		dataCategory: ImageUrl
+
+	column Town
+		dataType: string
+		lineageTag: e92fa1e2-13bb-5dc7-bbe5-e076c944b0a8
+		summarizeBy: none
+		sourceColumn: town
+
+	column Model
+		dataType: string
+		lineageTag: 386927cc-6c68-5c9b-9749-283bbec8515a
+		summarizeBy: none
+		sourceColumn: model
+
+	column Cars
+		dataType: int64
+		lineageTag: e32d65a2-eb13-52e2-9950-edb0db5f4a29
+		summarizeBy: none
+		sourceColumn: cars
+
+	column Back
+		dataType: int64
+		lineageTag: 643a44e1-1f39-5ead-b1c8-bb749099754d
+		summarizeBy: none
+		sourceColumn: back
+
+	partition Recall = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\towns.parquet"))
+				in
+				    Source
