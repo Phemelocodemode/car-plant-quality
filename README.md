@@ -54,7 +54,7 @@ visuals. A button on page 2 takes the four bad batches out, and the difference b
 
 ## Run it
 
-Tested with Python 3.13 on Windows. It takes about ten seconds.
+Tested with Python 3.13 on Windows and Linux. It takes about ten seconds.
 
 ```
 python -m venv .venv
