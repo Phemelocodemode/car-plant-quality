@@ -3,8 +3,7 @@
 A SQL star schema, a Power BI report and an Excel recall list for a made-up South African car plant: 83,227 cars, January to
 November 2026. Built with Python, **DuckDB SQL**, **Power BI** and **Excel**.
 
-**The data is synthetic.** `pipeline/world.py` invents the plant, every car and both suppliers. Built with AI assistance (Claude
-Code).
+**The data is synthetic.** `pipeline/world.py` invents the plant, every car and both suppliers.
 
 ![Power BI: three stations on a line, with cars piling up in front of the paint shop](docs/report-page-1.png)
 
